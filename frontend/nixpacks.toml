@@ -1,0 +1,8 @@
+[phases.setup]
+nixPkgs = ["nodejs", "python3"]
+
+[phases.build]
+cmds = ["npm install", "npm run build"]
+
+[phases.start]
+cmds = ["python3 -m http.server $PORT --directory dist"]

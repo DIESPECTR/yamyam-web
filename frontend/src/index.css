@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --tg-theme-bg-color: #000000;
+  --tg-theme-text-color: #FFFFFF;
+}
+
+body {
+  background-color: var(--tg-theme-bg-color, #000000);
+  color: var(--tg-theme-text-color, #FFFFFF);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+@layer utilities {
+  /* Ultra-Premium Dark Glass (Refined V2) */
+  .glass-panel {
+    @apply bg-black/20 backdrop-blur-3xl;
+    
+    /* Crystalline Borders */
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(255, 255, 255, 0.2); /* Catching light */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    
+    /* Deep Smoked Gradient */
+    background-image: linear-gradient(
+      180deg, 
+      rgba(255, 255, 255, 0.03) 0%, 
+      rgba(0, 0, 0, 0.3) 100%
+    );
+    
+    /* Deep Shadows + Inner Light */
+    box-shadow: 
+      0 20px 40px -10px rgba(0, 0, 0, 0.8), 
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.15), 
+      inset 0 0 40px 0 rgba(0, 0, 0, 0.2);
+  }
+  
+  /* Neon Liquid Ring Filters */
+  .neon-tube {
+    filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.5)) 
+            drop-shadow(0 0 15px rgba(255, 255, 255, 0.3));
+  }
+  
+  /* Liquid Mercury Button (No Pulse) */
+  .liquid-gloss {
+    @apply border border-white/20;
+    background: radial-gradient(circle at 50% 0%, rgba(255,255,255,1) 0%, rgba(200,200,200,1) 20%, #404040 100%);
+    box-shadow: 
+      0 10px 30px rgba(0, 0, 0, 0.5),
+      inset 0 2px 5px rgba(255, 255, 255, 1);
+  }
+  
+  /* Typography Enhancements */
+  .text-glow {
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+  }
+  
+  .text-glow-subtle {
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
+  }
+  
+  /* Drop Shadows */
+  .shadow-glow {
+     box-shadow: 0 0 15px rgba(255, 255, 255, 0.15);
+  }
+  
+  .shadow-glow-strong {
+     box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
+  }
+  
+  .shadow-glass {
+     box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+  }
+
+  /* Utility Overrides */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+/* Animations */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+.animate-fade-in { animation: fadeIn 0.8s ease-out forwards; }
+.animate-slide-up { animation: slideUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+
+/* Cinematic Noise */
+.noise-bg::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  opacity: 0.05;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
