@@ -6,4 +6,8 @@ __pycache__/
 frontend/dist/
 .temp/
 *.log
+*.db
 .neteragen/
+meta/
+references/
+temp/

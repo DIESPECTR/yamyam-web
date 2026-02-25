@@ -71,7 +71,7 @@ except ImportError:
 
 load_dotenv()
 
-app = FastAPI(title="Khrum API", description="Backend for Khrum Calorie Tracker")
+app = FastAPI(title="YamYam API", description="Backend for YamYam AI Calorie Tracker")
 
 # Database Setup
 DATABASE_URL = os.getenv("DATABASE_URL")
@@ -87,7 +87,7 @@ USING_SQLITE = False
 if not DATABASE_URL:
     print("CRITICAL WARNING: DATABASE_URL not found!")
     # In production (Railway/Render), we usually WANT to crash if DB is missing to avoid data loss.
-    if os.getenv("RAILWAY_ENVIRONMENT") or os.getenv("RENDER") or os.getenv("khrum-backend"): 
+    if os.getenv("RAILWAY_ENVIRONMENT") or os.getenv("RENDER") or os.getenv("yamyam-backend"): 
         print("ERROR: Running in Cloud but no DATABASE_URL set. Exiting to prevent data loss.")
         sys.exit(1)
     

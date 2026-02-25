@@ -646,17 +646,49 @@ function App() {
       <PreUploadModal 
           isOpen={isPreUploadOpen} 
           onClose={() => setIsPreUploadOpen(false)} 
-          previewUrl={previewUrl} 
-          pendingFile={pendingFile} 
-          userDesc={userDesc} 
-          setUserDesc={setUserDesc} 
-          userGrams={userGrams} 
-          setUserGrams={setUserGrams}
-          portionSize={portionSize}
-          setPortionSize={setPortionSize}
-          onAnalyze={handleAnalyzeClick} 
-          onCameraClick={handleCameraClick} 
-          onClearPreview={() => { setPreviewUrl(null); setPendingFile(null); }} 
+          mealType={selectedMealType}
+          onPhotoCapture={async (file) => {
+            setIsPreUploadOpen(false);
+            const url = URL.createObjectURL(file);
+            setPreviewUrl(url);
+            try {
+              const compressed = await compressImage(file);
+              setPendingFile(compressed);
+              processFile(compressed, '', '');
+            } catch (err) {
+              console.error("Compression failed", err);
+              setPendingFile(file);
+              processFile(file, '', '');
+            }
+          }}
+          onManualEntry={(data) => {
+            setIsPreUploadOpen(false);
+            const newMeal = {
+              id: Date.now(),
+              date: new Date().toISOString(),
+              type: data.type || selectedMealType,
+              name: data.name,
+              calories: data.calories,
+              proteins: data.proteins,
+              fats: data.fats,
+              carbs: data.carbs,
+              weight_grams: null,
+              analysis: 'Manual entry'
+            };
+            setMeals(prev => [newMeal, ...prev]);
+            setScreen('today');
+            toast.success(`✅ ${newMeal.name} — ${newMeal.calories} kcal`);
+            trackMealAdded(newMeal, false);
+            // Save to server
+            const user_id = profile?.user_id || window.Telegram?.WebApp?.initDataUnsafe?.user?.id?.toString();
+            if (user_id) {
+              const API_URL = getApiUrl();
+              const initData = window.Telegram?.WebApp?.initData || '';
+              axios.post(`${API_URL}/meals/add`, { ...newMeal, user_id }, {
+                headers: { 'X-Telegram-Data': initData }
+              }).catch(e => console.error("Failed to save meal to server", e));
+            }
+          }}
       />
 
       <AnalysisModal 

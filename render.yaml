@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: khrum-backend
+    name: yamyam-backend
     plan: free
     runtime: python
     region: frankfurt
@@ -10,6 +10,8 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.6
+      - key: ANTHROPIC_API_KEY
+        sync: false
       - key: DATABASE_URL
         sync: false
       - key: BOT_TOKEN
